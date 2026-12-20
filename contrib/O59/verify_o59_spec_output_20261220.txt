@@ -1,0 +1,11 @@
+S_dagger_r1      r=1   mu=0.050318239678692982457  |mu-spec|=2.78e-32  residual=7.19e-19  max|eig-spec|=5.0e-31  max rel=4.88e-30  #positive=1  #eig equal to -mu: 4  #eig equal to -2mu: 2  PASS
+S_dagger_r2      r=2   mu=0.16734091061175594056  |mu-spec|=7.03e-32  residual=2.25e-18  max|eig-spec|=4.47e-31  max rel=1.96e-30  #positive=0  #eig equal to -mu: 4  #eig equal to -2mu: 2  PASS
+S_dagger_r5      r=5   mu=0.19553839283499521217  |mu-spec|=3.19e-31  residual=8.02e-18  max|eig-spec|=3.27e-29  max rel=3.51e-30  #positive=0  #eig equal to -mu: 4  #eig equal to -2mu: 2  PASS
+S_star_b_r1      r=1   mu=0.050318239490467965303  |mu-spec|=3.77e-32  residual=7.03e-19  max|eig-spec|=3.72e-31  max rel=3.67e-30  #positive=1  #eig equal to -mu: 4  #eig equal to -2mu: 2  PASS
+S_star_b_r2      r=2   mu=0.16734269059533155871  |mu-spec|=2.12e-31  residual=3.41e-18  max|eig-spec|=4.81e-31  max rel=2.59e-30  #positive=0  #eig equal to -mu: 4  #eig equal to -2mu: 2  PASS
+S_star_a_r1      r=1   mu=0.050318217167853727715  |mu-spec|=4.6e-32  residual=1.15e-18  max|eig-spec|=4.15e-31  max rel=4.12e-30  #positive=2  #eig equal to -mu: 4  #eig equal to -2mu: 2  PASS
+S_star_a_r2      r=2   mu=0.167315638999718874  |mu-spec|=1.3e-32  residual=1.89e-18  max|eig-spec|=4.81e-31  max rel=2.54e-30  #positive=1  #eig equal to -mu: 4  #eig equal to -2mu: 2  PASS
+D_star_r1        r=1   mu=0.049688686098070001286  |mu-spec|=7.82e-33  residual=2.52e-19  max|eig-spec|=3.79e-31  max rel=3.72e-30  #positive=1  #eig equal to -mu: 4  #eig equal to -2mu: 2  PASS
+D_star_r2        r=2   mu=0.15241732042330511161  |mu-spec|=4.56e-31  residual=1.18e-18  max|eig-spec|=4.56e-31  max rel=2.99e-30  #positive=0  #eig equal to -mu: 4  #eig equal to -2mu: 2  PASS
+D_star_r5        r=5   mu=0.0087356801787521049043  |mu-spec|=5.35e-34  residual=1.23e-17  max|eig-spec|=4.98e-29  max rel=4.06e-30  #positive=2  #eig equal to -mu: 4  #eig equal to -2mu: 2  PASS
+ALL PASS
