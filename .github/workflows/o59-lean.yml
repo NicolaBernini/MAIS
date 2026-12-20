@@ -1,0 +1,33 @@
+name: MAIS-O59 Lean
+on:
+  push:
+    paths:
+      - 'contrib/O59/lean/**'
+      - '.github/workflows/o59-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: contrib/O59/lean
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Build and verify axioms
+        working-directory: contrib/O59/lean
+        shell: bash
+        run: |
+          mapfile -t imports < <(awk '/^import Mathlib\./ {print $NF}' NoPureSeparator.lean)
+          lake exe cache get "${imports[@]}"
+          lake build
+          lake env lean -DwarningAsError=true NoPureSeparator.lean | tee axiom-audit.log
+          grep -q 'MAIS.O59.minMargin_nonpos.*depends on axioms' axiom-audit.log
+          ! grep -q 'sorryAx' axiom-audit.log
