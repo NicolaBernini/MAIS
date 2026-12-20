@@ -29,5 +29,7 @@ jobs:
           lake exe cache get "${imports[@]}"
           lake build
           lake env lean -DwarningAsError=true NoPureSeparator.lean | tee axiom-audit.log
+          lake env lean -DwarningAsError=true SinglePureCounterexample.lean | tee -a axiom-audit.log
+          grep -q 'MAIS.O59.Sharpness.exists_single_pure_separator.*depends on axioms' axiom-audit.log
           grep -q 'MAIS.O59.minMargin_nonpos.*depends on axioms' axiom-audit.log
           ! grep -q 'sorryAx' axiom-audit.log

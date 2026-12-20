@@ -399,6 +399,15 @@ def PureReadout (w : Fin 5 → ℝ) : Prop :=
     w i - readoutMean w = a * Real.cos ((i.val : ℝ) * frequencyStep k) +
       b * Real.sin ((i.val : ℝ) * frequencyStep k)
 
+/-- A sine/cosine linear combination at a nontrivial frequency is already centred. -/
+theorem pureReadout_wave (k : Frequency) (a b : ℝ) :
+    PureReadout (fun i => a * Real.cos ((i.val : ℝ) * frequencyStep k) +
+      b * Real.sin ((i.val : ℝ) * frequencyStep k)) := by
+  have H := (total_fin (wave k a b)).trans (sum_wave k a b)
+  simp only [wave, Int.cast_natCast] at H
+  refine ⟨k, a, b, fun i => ?_⟩
+  rw [readoutMean, H, zero_div, sub_zero]
+
 /-- Width-two quadratic logits on cyclic addition; Fin 5 addition is modulo five. -/
 noncomputable def logit (u₁ v₁ w₁ u₂ v₂ w₂ : Fin 5 → ℝ) (a b c : Fin 5) : ℝ :=
   (u₁ a + v₁ b)^2 * w₁ c + (u₂ a + v₂ b)^2 * w₂ c
@@ -459,6 +468,18 @@ private lemma margins_nonempty (u₁ v₁ w₁ u₂ v₂ w₂ : Fin 5 → ℝ) :
 /-- Minimum correct-minus-incorrect logit gap over all 100 comparisons. -/
 noncomputable def minMargin (u₁ v₁ w₁ u₂ v₂ w₂ : Fin 5 → ℝ) : ℝ :=
   (margins u₁ v₁ w₁ u₂ v₂ w₂).min' (margins_nonempty u₁ v₁ w₁ u₂ v₂ w₂)
+
+/-- A lower bound on each correct-versus-wrong margin bounds their minimum. -/
+theorem le_minMargin_of (u₁ v₁ w₁ u₂ v₂ w₂ : Fin 5 → ℝ) {m : ℝ}
+    (h : ∀ a b c, c ≠ a + b → m ≤
+      logit u₁ v₁ w₁ u₂ v₂ w₂ a b (a+b) - logit u₁ v₁ w₁ u₂ v₂ w₂ a b c) :
+    m ≤ minMargin u₁ v₁ w₁ u₂ v₂ w₂ := by
+  classical
+  unfold minMargin
+  apply Finset.le_min'
+  intro x hx
+  obtain ⟨⟨a,b,c⟩,hc,rfl⟩ := Finset.mem_image.mp (show x ∈ margins u₁ v₁ w₁ u₂ v₂ w₂ from hx)
+  exact h a b c (Finset.mem_filter.mp hc).2
 
 /-- §4.2 phrased in terms of the minimum margin. -/
 theorem minMargin_nonpos (u₁ v₁ w₁ u₂ v₂ w₂ : Fin 5 → ℝ)
